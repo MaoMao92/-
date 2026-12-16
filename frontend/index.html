@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小象单机游戏 - 上千资源 每日更新</title>
+    <script>
+      // 刷新时先用缓存的站点配置设置标题/图标，避免闪显默认信息
+      try {
+        var c = JSON.parse(localStorage.getItem('site_config_cache') || '{}')
+        if (c.seo_title || c.site_name) document.title = c.seo_title || c.site_name
+        if (c.site_logo) {
+          var l = document.querySelector("link[rel~='icon']")
+          if (l) l.href = c.site_logo
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

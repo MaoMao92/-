@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # ===== 后端 API =====
+  backend:
+    build: .
+    container_name: game-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-please_change_me}
+      - SITE_URL=${SITE_URL:-https://yourgame.com}
+    volumes:
+      # SQLite 数据库 + 上传文件持久化
+      - ./backend/data.db:/app/data.db
+      - ./backend/uploads:/app/uploads
+
+  # ===== Nginx 反向代理（前端静态 + API 转发）=====
+  nginx:
+    image: nginx:alpine
+    container_name: game-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # SSL 证书挂载（如 Let's Encrypt）
+      # - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
